@@ -35,11 +35,11 @@ export default function TipCalculator() {
   };
 
   return (
-    // ✅ พื้นหลังสีข้าว
+    
     <div className="min-h-screen flex justify-center items-center bg-[#fdf6e3]">
       <div className="w-[800px] bg-white rounded-2xl shadow-xl flex overflow-hidden border-2 border-gray-200">
 
-        {/* LEFT SIDE */}
+        
         <div className="w-1/2 p-10 bg-[#fffaf0]">
           <h2 className="text-2xl font-bold mb-6 text-gray-800">
             Calculator
@@ -78,7 +78,7 @@ export default function TipCalculator() {
           </button>
         </div>
 
-        {/* RIGHT SIDE */}
+        
         <div className="w-1/2 bg-[#f5f5f5] p-10 flex flex-col justify-between">
           <div className="space-y-6">
 
