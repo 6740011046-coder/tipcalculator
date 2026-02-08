@@ -1,65 +1,110 @@
-import Image from "next/image";
+"use client";
+import { useState } from "react";
 
-export default function Home() {
+export default function TipCalculator() {
+  const [bill, setBill] = useState<number>(0);
+
+  const [isTipSelected, setIsTipSelected] = useState<boolean>(false);
+
+  const [tipAmount, setTipAmount] = useState<number>(0);
+  const [totalAmount, setTotalAmount] = useState<number>(0);
+
+  const handleTipSelect = () => {
+    setIsTipSelected(true);
+  };
+
+  const handleCalculate = () => {
+    let tipPercent = 0;
+
+    if (isTipSelected) {
+      tipPercent = 5;
+    }
+
+    const tip = (bill * tipPercent) / 100;
+    const total = bill + tip;
+
+    setTipAmount(tip);
+    setTotalAmount(total);
+  };
+
+  const handleReset = () => {
+    setBill(0);
+    setIsTipSelected(false);
+    setTipAmount(0);
+    setTotalAmount(0);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    // ✅ พื้นหลังสีข้าว
+    <div className="min-h-screen flex justify-center items-center bg-[#fdf6e3]">
+      <div className="w-[800px] bg-white rounded-2xl shadow-xl flex overflow-hidden border-2 border-gray-200">
+
+        {/* LEFT SIDE */}
+        <div className="w-1/2 p-10 bg-[#fffaf0]">
+          <h2 className="text-2xl font-bold mb-6 text-gray-800">
+            Calculator
+          </h2>
+
+          <label className="block mb-2 font-semibold text-gray-700">
+            Bill
+          </label>
+          <input
+            type="number"
+            value={bill}
+            onChange={(e) => setBill(Number(e.target.value))}
+            className="w-full border rounded-lg px-3 py-2 mb-6"
+          />
+
+          <label className="block mb-2 font-semibold text-gray-700">
+            Tip
+          </label>
+
+          <button
+            onClick={handleTipSelect}
+            className={`w-full py-2 rounded-lg font-bold mb-6 ${
+              isTipSelected
+                ? "bg-gray-700 text-white"
+                : "bg-gray-200 text-black"
+            }`}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            5%
+          </button>
+
+          <button
+            onClick={handleCalculate}
+            className="w-full py-3 rounded-lg bg-gray-800 text-white font-bold"
           >
-            Documentation
-          </a>
+            Calculate
+          </button>
         </div>
-      </main>
+
+        {/* RIGHT SIDE */}
+        <div className="w-1/2 bg-[#f5f5f5] p-10 flex flex-col justify-between">
+          <div className="space-y-6">
+
+            <div className="bg-white rounded-xl p-5 flex justify-between shadow">
+              <p className="font-semibold text-gray-700">Tip Total</p>
+              <p className="text-xl font-bold">
+                ${tipAmount.toFixed(2)}
+              </p>
+            </div>
+
+            <div className="bg-white rounded-xl p-5 flex justify-between shadow">
+              <p className="font-semibold text-gray-700">Bill Total</p>
+              <p className="text-xl font-bold">
+                ${totalAmount.toFixed(2)}
+              </p>
+            </div>
+          </div>
+
+          <button
+            onClick={handleReset}
+            className="mt-10 w-full py-3 bg-gray-300 rounded-lg font-bold"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
