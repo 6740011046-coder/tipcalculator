@@ -1,9 +1,67 @@
 "use client";
 import { useState } from "react";
+function BillInput({
+  bill,
+  setBill,
+}: {
+  bill: number;
+  setBill: (value: number) => void;
+}) {
+  return (
+    <div>
+      <label className="block mb-2 font-semibold text-gray-700">
+        Bill
+      </label>
+
+      <input
+        type="number"
+        value={bill}
+        onChange={(e) => setBill(Number(e.target.value))}
+        className="w-full border rounded-lg px-3 py-2 mb-6"
+      />
+    </div>
+  );
+}
+
+function TipButton({
+  isTipSelected,
+  onSelect,
+}: {
+  isTipSelected: boolean;
+  onSelect: () => void;
+}) {
+  return (
+    <button
+      onClick={onSelect}
+      className={`w-full py-2 rounded-lg font-bold mb-6 ${
+        isTipSelected
+          ? "bg-gray-700 text-white"
+          : "bg-gray-200 text-black"
+      }`}
+    >
+      5%
+    </button>
+  );
+}
+
+function ResultBox({
+  title,
+  amount,
+}: {
+  title: string;
+  amount: number;
+}) {
+  return (
+    <div className="bg-white rounded-xl p-5 flex justify-between shadow">
+      <p className="font-semibold text-gray-700">{title}</p>
+      <p className="text-xl font-bold">${amount.toFixed(2)}</p>
+    </div>
+  );
+}
+
 
 export default function TipCalculator() {
   const [bill, setBill] = useState<number>(0);
-
   const [isTipSelected, setIsTipSelected] = useState<boolean>(false);
 
   const [tipAmount, setTipAmount] = useState<number>(0);
@@ -35,41 +93,22 @@ export default function TipCalculator() {
   };
 
   return (
-    // ✅ พื้นหลังสีข้าว
     <div className="min-h-screen flex justify-center items-center bg-[#fdf6e3]">
       <div className="w-[800px] bg-white rounded-2xl shadow-xl flex overflow-hidden border-2 border-gray-200">
 
-        {/* LEFT SIDE */}
+        
         <div className="w-1/2 p-10 bg-[#fffaf0]">
           <h2 className="text-2xl font-bold mb-6 text-gray-800">
             Calculator
           </h2>
-
-          <label className="block mb-2 font-semibold text-gray-700">
-            Bill
-          </label>
-          <input
-            type="number"
-            value={bill}
-            onChange={(e) => setBill(Number(e.target.value))}
-            className="w-full border rounded-lg px-3 py-2 mb-6"
-          />
-
+          <BillInput bill={bill} setBill={setBill} />
           <label className="block mb-2 font-semibold text-gray-700">
             Tip
           </label>
-
-          <button
-            onClick={handleTipSelect}
-            className={`w-full py-2 rounded-lg font-bold mb-6 ${
-              isTipSelected
-                ? "bg-gray-700 text-white"
-                : "bg-gray-200 text-black"
-            }`}
-          >
-            5%
-          </button>
-
+          <TipButton
+            isTipSelected={isTipSelected}
+            onSelect={handleTipSelect}
+          />
           <button
             onClick={handleCalculate}
             className="w-full py-3 rounded-lg bg-gray-800 text-white font-bold"
@@ -78,23 +117,11 @@ export default function TipCalculator() {
           </button>
         </div>
 
-        {/* RIGHT SIDE */}
+        
         <div className="w-1/2 bg-[#f5f5f5] p-10 flex flex-col justify-between">
           <div className="space-y-6">
-
-            <div className="bg-white rounded-xl p-5 flex justify-between shadow">
-              <p className="font-semibold text-gray-700">Tip Total</p>
-              <p className="text-xl font-bold">
-                ${tipAmount.toFixed(2)}
-              </p>
-            </div>
-
-            <div className="bg-white rounded-xl p-5 flex justify-between shadow">
-              <p className="font-semibold text-gray-700">Bill Total</p>
-              <p className="text-xl font-bold">
-                ${totalAmount.toFixed(2)}
-              </p>
-            </div>
+            <ResultBox title="Tip Total" amount={tipAmount} />
+            <ResultBox title="Bill Total" amount={totalAmount} />
           </div>
 
           <button
